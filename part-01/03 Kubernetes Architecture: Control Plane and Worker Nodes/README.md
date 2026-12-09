@@ -471,7 +471,7 @@ Container Runtime
 
 ## 12. Kubernetes Architecture – Complete Diagram
 
-![Kubernetes_Architecture](../images/K8s\Architescture.png)
+![Kubernetes_Architecture](../images/K8s_Architecture.png)
 
 Actual Kubernetes architecture mein multiple Worker Nodes ho sakte hain aur Control Plane components bhi highly available configuration mein multiple instances par run ho sakte hain.
 
