@@ -1,6 +1,6 @@
 # Kubernetes Terminology
 
-## 1. Introduction
+# 1. Introduction
 
 Kubernetes seekhne se pehle uski important terminology samajhna zaroori hai.
 
@@ -67,7 +67,7 @@ Manager decide karta hai kya banana hai aur kaise manage karna hai. Chef actual 
 
 ---
 
-# 3. Pod
+## 2.3 Pod
 
 Pod Kubernetes ki **smallest deployable unit** hai.
 
@@ -97,7 +97,7 @@ Kubernetes application ko Pods ke through run karta hai.
 
 ---
 
-# 4. Namespace
+## 2.4 Namespace
 
 Namespace Kubernetes cluster ke andar logical separation provide karta hai.
 
@@ -132,7 +132,9 @@ kubectl get namespaces
 
 ---
 
-# 5. Deployment
+# 3. Workload Resources
+
+## 3.1 Deployment
 
 Deployment Kubernetes ka ek important workload resource hai.
 
@@ -192,7 +194,7 @@ Agar new version mein problem aati hai, toh previous stable revision par rollbac
 
 ---
 
-# 6. ReplicaSet
+## 3.2 ReplicaSet
 
 ReplicaSet ensure karta hai ki required number of Pods running rahen.
 
@@ -240,13 +242,13 @@ Deployment rolling updates aur rollback jaise features provide karta hai.
 
 ---
 
-# 7. StatefulSet
+## 3.4 StatefulSet
 
 StatefulSet stateful applications ko manage karne ke liye use hota hai.
 
 Pehle do terms samjho:
 
-## 7.1 Stateless Application
+### 3.4.1 Stateless Application
 
 Aisi application jise apna previous request context ya session state maintain karne ki zaroorat nahi hoti.
 
@@ -255,7 +257,7 @@ Example:
 - Stateless REST API
 - Product listing service
 
-## 7.2 Stateful Application
+### 3.3.2 Stateful Application
 
 Aisi application jise stable identity, persistent data ya previous state ki zaroorat hoti hai.
 
@@ -266,7 +268,7 @@ Example:
 - MongoDB
 - Cassandra
 
-## 7.3 StatefulSet kya karta hai?
+### 3.4.3 StatefulSet kya karta hai?
 
 StatefulSet stateful applications ke Pods ko stable identity aur persistent storage ke saath manage karne mein help karta hai.
 
@@ -294,7 +296,7 @@ Har student ka unique roll number hota hai. Student classroom se bahar jaye ya w
 
 ---
 
-# 8. DaemonSet
+## 3.5 DaemonSet
 
 DaemonSet ensure karta hai ki har eligible Node par ek Pod run ho.
 
@@ -324,7 +326,9 @@ Isi tarah DaemonSet cluster ke Nodes par required agent run karwata hai.
 
 ---
 
-# 9. Service
+# 4. Networking and Access
+
+## 4.1 Service
 
 Kubernetes mein Pods temporary hote hain.
 
@@ -356,7 +360,7 @@ Customer care number ki tarah samjho:
 
 Employees change ho sakte hain, lekin customer care ka number same rehta hai.
 
-## 9.1 ClusterIP
+## 4.2 ClusterIP
 
 ClusterIP Service ka default type hai.
 
@@ -379,7 +383,7 @@ Use case:
 - Order Service se Payment Service communication.
 - Product Service se Database-related internal application communication.
 
-## 9.2 NodePort
+## 4.3 NodePort
 
 NodePort Service har Node ke ek specific port par application expose karti hai.
 
@@ -403,7 +407,7 @@ Use cases:
 
 NodePort port range default configuration mein 30000–32767 hoti hai.
 
-## 9.3 LoadBalancer
+## 4.4 LoadBalancer
 
 LoadBalancer Service cloud environment mein external load balancer provision karne ke liye use hoti hai.
 
@@ -429,7 +433,7 @@ Production application ko external users ke liye expose karna.
 
 ---
 
-# 10. Ingress
+# 4.5 Ingress
 
 Imagine karo hamare paas multiple applications hain:
 
@@ -474,7 +478,9 @@ Ingress rules decide karte hain ki incoming request kis Service tak jayegi.
 
 ---
 
-# 11. ConfigMap
+# 5. Configuration and Secrets
+
+## 5.2 ConfigMap
 
 Application ko configuration ki zaroorat hoti hai.
 
@@ -514,7 +520,7 @@ ConfigMap ko application ki external settings file ki tarah samjho.
 
 ---
 
-# 12. Secrets
+## 5.2 Secrets
 
 Application ko sensitive information ki bhi zaroorat hoti hai.
 
@@ -556,7 +562,9 @@ Pod Secret ko environment variables ya mounted files ke through consume kar sakt
 
 ---
 
-# 13. RBAC (Role-Based Access Control)
+# 6. Security and Metadata
+
+## 6.1 RBAC (Role-Based Access Control)
 
 RBAC ka full form hai:
 
@@ -595,7 +603,7 @@ Basic difference:
 
 ---
 
-# 14. Annotations
+# 6.2 Annotations
 
 Annotations Kubernetes objects ke saath additional metadata attach karne ke liye use hoti hain.
 
@@ -633,7 +641,7 @@ Annotations mein additional information store kar sakte hain:
 
 ---
 
-# 15. Important Relationships – Quick Revision
+# 7. Important Relationships – Quick Revision
 
 Kubernetes resources ko individually yaad karne ke bajaye unka relationship samajhna important hai.
 
@@ -705,7 +713,7 @@ Persistent Storage
 
 ---
 
-# 16. Interview Questions & Answers
+# 8. Interview Questions & Answers
 
 ### Q1. What is a Kubernetes Cluster?
 
@@ -777,7 +785,7 @@ Labels identify and select Kubernetes objects, while annotations store additiona
 
 ---
 
-# 17. Quick Revision Table
+# 9. Quick Revision Table
 
 | Term | Purpose |
 |---|---|
@@ -803,7 +811,7 @@ Labels identify and select Kubernetes objects, while annotations store additiona
 
 ---
 
-# 18. Learning Progress Tracker
+# 10. Learning Progress Tracker
 
 - [ ] Kubernetes Cluster
 - [ ] Control Plane
@@ -827,7 +835,7 @@ Labels identify and select Kubernetes objects, while annotations store additiona
 
 ---
 
-# 19. Important Takeaways
+# 11. Important Takeaways
 
 1. Kubernetes Cluster complete environment hai.
 2. Control Plane cluster ko manage karta hai.
@@ -843,6 +851,52 @@ Labels identify and select Kubernetes objects, while annotations store additiona
 12. Secrets sensitive information store karte hain.
 13. RBAC permissions control karta hai.
 14. Labels selection ke liye aur Annotations additional metadata ke liye use hote hain.
+
+
+---
+
+## 📝 Additional Notes
+
+### 1. Explore from Your Terminal
+
+Tum apne terminal se Kubernetes resources aur unki details explore kar sakte ho.
+
+Cluster mein available saare resource types ki list dekhne ke liye:
+
+```bash
+kubectl api-resources
+```
+
+Kisi particular resource ke fields aur structure ko samajhne ke liye:
+
+```bash
+kubectl explain <resource>
+```
+
+Example:
+
+```bash
+kubectl explain pod
+kubectl explain deployment
+kubectl explain service
+```
+
+### 2. Look Up a Term
+
+Kisi bhi Kubernetes terminology ko detail mein samajhne ke liye neeche di gayi official Kubernetes Glossary refer kar sakte ho.
+
+Is glossary mein short definitions available hain aur tum core Kubernetes terms ko filter bhi kar sakte ho.
+
+## 📖 Official Documentation
+
+Kubernetes ke baare mein aur detail mein seekhne ke liye official documentation refer karo:
+
+- [Kubernetes Glossary](https://kubernetes.io/docs/reference/glossary/)
+- [Cluster Architecture](https://kubernetes.io/docs/concepts/architecture/)
+- [Kubernetes Components](https://kubernetes.io/docs/concepts/overview/components/)
+
+
+---
 
 **Next Learning Topic:** Kubernetes Deployment – Practical Implementation
 
